@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0714">
+
+    <title>Discover Characters - MOGI</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script>
+    (() => {
+        document.documentElement.style.visibility = "hidden";
+
+        const destination =
+            window.location.pathname + window.location.search;
+
+        const registerUrl = new URL("register.html", window.location.href);
+        registerUrl.searchParams.set("next", destination);
+
+        const apiBaseUrl =
+            window.location.hostname === "127.0.0.1" &&
+            window.location.port === "6616"
+                ? "http://127.0.0.1:9165/api"
+                : "/api";
+
+        fetch(`${apiBaseUrl}/auth/me`, {
+            method: "GET",
+            credentials: "include",
+            headers: {
+                Accept: "application/json"
+            }
+        })
+        .then((response) => {
+            if (response.status === 401) {
+                window.location.replace(registerUrl.href);
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    `Session verification failed: HTTP ${response.status}`
+                );
+            }
+
+            document.documentElement.style.visibility = "";
+        })
+        .catch((error) => {
+            console.error("Authentication gate failed:", error);
+
+            document.documentElement.style.visibility = "";
+
+            window.alert(
+                "Unable to verify your session. Please check that the MOGI server is running and reload this page."
+            );
+        });
+    })();
+    </script>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">MOGI<span>.</span></a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="characters.html" class="active">Characters</a>
+            <a href="../index.html#about">About</a>
+        </nav>
+
+        <a href="../index.html" class="nav-button">Back to Home</a>
+    </header>
+
+    <main class="characters-page">
+
+        <section class="characters-heading">
+            <span class="eyebrow">FIND YOUR COMPANION</span>
+
+            <h1>Discover <span>Characters</span></h1>
+
+            <p>
+                Every character has a story.
+                Find someone you want to meet.
+            </p>
+        </section>
+
+        <section class="character-tools">
+            <input
+                type="search"
+                id="characterSearch"
+                placeholder="Search characters..."
+                aria-label="Search characters"
+            >
+
+            <select id="characterCategory" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <option value="fantasy">Fantasy</option>
+                <option value="romance">Romance</option>
+                <option value="mystery">Mystery</option>
+            </select>
+        </section>
+
+        <section class="character-grid" id="characterGrid">
+
+            <article class="character-card"
+                data-name="Aria"
+                data-category="fantasy">
+
+                <div class="character-art aria-art">
+                    <span>✦</span>
+                </div>
+
+                <div class="character-info">
+                    <span class="character-category">FANTASY</span>
+                    <h2>Aria</h2>
+                    <p>
+                        A mysterious mage who guards
+                        the secrets of an ancient kingdom.
+                    </p>
+
+                    <button class="character-button"
+                        data-character="aria">
+                        View Character
+                    </button>
+                </div>
+            </article>
+
+            <article class="character-card"
+                data-name="Leon"
+                data-category="romance">
+
+                <div class="character-art leon-art">
+                    <span>♛</span>
+                </div>
+
+                <div class="character-info">
+                    <span class="character-category">ROMANCE</span>
+                    <h2>Leon</h2>
+                    <p>
+                        A quiet prince hiding his feelings
+                        behind a cold expression.
+                    </p>
+
+                    <button class="character-button"
+                        data-character="leon">
+                        View Character
+                    </button>
+                </div>
+            </article>
+
+            <article class="character-card"
+                data-name="Ethan"
+                data-category="mystery">
+
+                <div class="character-art ethan-art">
+                    <span>☾</span>
+                </div>
+
+                <div class="character-info">
+                    <span class="character-category">MYSTERY</span>
+                    <h2>Ethan</h2>
+                    <p>
+                        A detective searching for the truth
+                        behind a forgotten mystery.
+                    </p>
+
+                    <button class="character-button"
+                        data-character="ethan">
+                        View Character
+                    </button>
+                </div>
+            </article>
+
+        </section>
+
+        <p id="emptyMessage" hidden>
+            No characters found.
+        </p>
+
+    </main>
+
+    <!-- JOIN MOGI MODAL -->
+    <div
+        class="join-mogi-modal"
+        id="joinMogiModal"
+        hidden
+    >
+        <div
+            class="join-mogi-backdrop"
+            data-close-join-modal
+        ></div>
+
+        <section
+            class="join-mogi-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="joinMogiTitle"
+            aria-describedby="joinMogiDescription"
+        >
+            <button
+                type="button"
+                class="join-mogi-close"
+                id="joinMogiClose"
+                aria-label="Close dialog"
+            >
+                &times;
+            </button>
+
+            <span class="join-mogi-eyebrow">WELCOME TO MOGI</span>
+
+            <h2 id="joinMogiTitle">Join MOGI</h2>
+
+            <p id="joinMogiDescription">
+                Create an account or log in to explore this character
+                and begin your conversation.
+            </p>
+
+            <div class="join-mogi-actions">
+                <a
+                    class="join-mogi-register"
+                    id="joinMogiRegister"
+                    href="#"
+                >
+                    Create Account
+                </a>
+
+                <a
+                    class="join-mogi-login"
+                    id="joinMogiLogin"
+                    href="#"
+                >
+                    Login
+                </a>
+            </div>
+
+            <button
+                type="button"
+                class="join-mogi-later"
+                id="joinMogiLater"
+            >
+                Maybe Later
+            </button>
+
+            <p
+                class="join-mogi-error"
+                id="joinMogiError"
+                role="alert"
+                hidden
+            ></p>
+        </section>
+    </div>
+    <!-- END JOIN MOGI MODAL -->
+    <footer class="footer">
+        <a href="../index.html" class="logo">MOGI<span>.</span></a>
+        <p>© 2026 MOGI AI Novel World. All rights reserved.</p>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

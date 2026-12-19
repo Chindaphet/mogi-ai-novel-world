@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0714">
+
+    <title>Character Profile - MOGI</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script>
+    (() => {
+        document.documentElement.style.visibility = "hidden";
+
+        const destination =
+            window.location.pathname + window.location.search;
+
+        const registerUrl = new URL("register.html", window.location.href);
+        registerUrl.searchParams.set("next", destination);
+
+        const apiBaseUrl =
+            window.location.hostname === "127.0.0.1" &&
+            window.location.port === "6616"
+                ? "http://127.0.0.1:9165/api"
+                : "/api";
+
+        fetch(`${apiBaseUrl}/auth/me`, {
+            method: "GET",
+            credentials: "include",
+            headers: {
+                Accept: "application/json"
+            }
+        })
+        .then((response) => {
+            if (response.status === 401) {
+                window.location.replace(registerUrl.href);
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    `Session verification failed: HTTP ${response.status}`
+                );
+            }
+
+            document.documentElement.style.visibility = "";
+        })
+        .catch((error) => {
+            console.error("Authentication gate failed:", error);
+
+            document.documentElement.style.visibility = "";
+
+            window.alert(
+                "Unable to verify your session. Please check that the MOGI server is running and reload this page."
+            );
+        });
+    })();
+    </script>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">MOGI<span>.</span></a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../pages/chat-list.html">Chat List</a>
+            <a href="../index.html#about">About</a>
+        </nav>
+
+        <a href="../index.html#featured-characters" class="nav-button">
+            Back to Home
+        </a>
+    </header>
+
+    <main class="profile-page">
+
+        <a href="../index.html#featured-characters" class="back-link">
+            ← Back to Home
+        </a>
+
+        <section class="profile-container">
+
+            <div class="profile-art" id="profileArt">
+                <img id="profileImage" class="profile-image" src="../assets/images/Aria.jpg" alt="Aria">
+            </div>
+
+            <div class="profile-content">
+
+                <span class="eyebrow" id="profileCategory">
+                    FANTASY CHARACTER
+                </span>
+
+                <h1 id="profileName">Aria</h1>
+
+                <p class="profile-tagline" id="profileTagline">
+                    Guardian of the Ancient Kingdom
+                </p>
+
+                <div class="profile-divider"></div>
+
+                <h2>About Character</h2>
+
+                <p id="profileDescription">
+                    Aria is a mysterious mage who guards
+                    the secrets of an ancient kingdom.
+                </p>
+
+                <h2>Personality</h2>
+
+                <p id="profilePersonality">
+                    Intelligent, mysterious, kind-hearted,
+                    and deeply protective of those she trusts.
+                </p>
+
+                <h2>Background</h2>
+
+                <p id="profileBackground">
+                    Born in an ancient magical kingdom,
+                    Aria has spent years protecting its secrets.
+                </p>
+
+                <button
+                    class="primary-button profile-start-button"
+                    id="startConversation">
+                    Start Conversation
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <a href="../index.html" class="logo">MOGI<span>.</span></a>
+        <p>© 2026 MOGI AI Novel World. All rights reserved.</p>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+
+</body>
+</html>

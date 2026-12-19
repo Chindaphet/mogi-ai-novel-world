@@ -1,0 +1,38 @@
+# Dependencies
+**/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+**/.dev.vars
+**/.dev.vars.*
+
+# Backups
+/backups/
+*.bak
+
+# Logs
+**/logs/
+*.log
+npm-debug.log*
+
+# Build and test output
+**/dist/
+**/coverage/
+
+# Cloudflare local state
+**/.wrangler/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp

@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0714">
+
+    <title>Login - MOGI</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+
+    <script src="../assets/js/auth.js" defer></script>
+</head>
+<body class="auth-page">
+
+    <header class="navbar auth-navbar">
+        <a href="../index.html" class="logo" aria-label="MOGI Home">
+            MOGI
+        </a>
+
+        <a href="register.html" class="nav-button">
+            Create Account
+        </a>
+    </header>
+
+    <main class="auth-main">
+        <section class="auth-card" aria-labelledby="loginTitle">
+
+            <div class="auth-heading">
+                <span class="auth-eyebrow">WELCOME BACK</span>
+                <h1 id="loginTitle">Welcome Back</h1>
+                <p>Sign in to continue your story with MOGI.</p>
+            </div>
+
+            <form id="loginForm" class="auth-form" novalidate>
+
+                <div class="auth-field">
+                    <label for="loginIdentifier">
+                        Username or Email
+                    </label>
+
+                    <input
+                        type="text"
+                        id="loginIdentifier"
+                        name="identifier"
+                        placeholder="Enter your username or email"
+                        autocomplete="username"
+                        maxlength="255"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <p
+                    id="loginMessage"
+                    class="auth-message"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></p>
+
+                <button
+                    type="submit"
+                    id="loginSubmit"
+                    class="primary-button auth-submit"
+                >
+                    Sign In
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="register.html">Create one</a>
+            </p>
+
+            <a href="../index.html" class="auth-back-link">
+                Back to Home
+            </a>
+
+        </section>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0714">
+    <meta name="description" content="MOGI - AI Novel World. Discover unique AI characters, explore their worlds, and create unforgettable conversations.">
+
+    <title>MOGI - AI Novel World</title>
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body class="home-page">
+
+    <!-- 01. NAVBAR -->
+    <header class="navbar home-navbar">
+        <a href="index.html" class="logo" aria-label="MOGI Home">
+            MOGI<span>.</span>
+        </a>
+
+        <nav class="nav-links" id="homeNavigation" aria-label="Main navigation">
+            <a href="index.html" class="active">Home</a>
+            <a href="./pages/chat-list.html" data-chat-list-access>Chat List</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div
+            id="authNav"
+            style="display:flex;align-items:center;gap:12px;"
+            aria-live="polite"
+        >
+            <span>Checking session...</span>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 02. HERO -->
+        <section class="hero home-hero">
+            <div class="home-hero-overlay"></div>
+
+            <div class="home-hero-content">
+                <span class="eyebrow">WELCOME TO MOGI</span>
+
+                <h1>
+                    Enter Your Own<br>
+                    <span>Novel World</span>
+                </h1>
+
+                <h2>Where Every Character Has a Story.</h2>
+
+                <p>
+                    Discover unique AI characters, explore their worlds,
+                    and create unforgettable conversations.
+                    Your next story begins here.
+                </p>
+
+                <div class="hero-actions">
+                    <a
+                        href="./pages/characters.html"
+                        class="primary-button"
+                    >
+                        Explore Characters
+                    </a>
+
+                    <a href="#about" class="secondary-button">
+                        Discover MOGI
+                    </a>
+                </div>
+            </div>
+
+            <div class="home-hero-decoration" aria-hidden="true">
+                <span class="home-magic-particle particle-one"></span>
+                <span class="home-magic-particle particle-two"></span>
+                <span class="home-magic-particle particle-three"></span>
+                <span class="home-magic-particle particle-four"></span>
+            </div>
+        </section>
+
+
+        <!-- 03. FEATURED CHARACTERS -->
+        <section class="home-featured" id="featured-characters">
+
+            <div class="home-featured-heading">
+                <span class="eyebrow">MEET THE CHARACTERS</span>
+
+                <h2>Find Your Next Story</h2>
+
+                <p>
+                    Every character has a world of their own.
+                    Choose who you want to meet.
+                </p>
+            </div>
+
+            <div class="home-featured-grid">
+
+                <!-- ARIA -->
+                <article
+                    class="home-character-card character-card"
+                    data-name="aria"
+                    data-category="fantasy"
+                >
+                    <a
+                        class="home-character-image"
+                        href="./pages/character-detail.html?id=aria"
+                        data-character-access="aria"
+                        aria-label="View Aria"
+                    >
+                        <img
+                            src="./assets/images/Aria.jpg"
+                            alt="Aria - Fantasy Mage"
+                            loading="lazy"
+                        >
+                    </a>
+
+                    <div class="home-character-content">
+                        <span class="home-character-category">
+                            FANTASY MAGE
+                        </span>
+
+                        <h3>Aria</h3>
+
+                        <p>
+                            Guardian of the Ancient Kingdom
+                        </p>
+
+                        <a
+                            class="home-character-button"
+                            href="./pages/character-detail.html?id=aria"
+                            data-character-access="aria"
+                        >
+                            View Character
+                        </a>
+                    </div>
+                </article>
+
+                <!-- LEON -->
+                <article
+                    class="home-character-card character-card"
+                    data-name="leon"
+                    data-category="romance"
+                >
+                    <a
+                        class="home-character-image"
+                        href="./pages/character-detail.html?id=leon"
+                        data-character-access="leon"
+                        aria-label="View Leon"
+                    >
+                        <img
+                            src="./assets/images/Leon.jpg"
+                            alt="Leon - Romance Prince"
+                            loading="lazy"
+                        >
+                    </a>
+
+                    <div class="home-character-content">
+                        <span class="home-character-category">
+                            ROMANCE PRINCE
+                        </span>
+
+                        <h3>Leon</h3>
+
+                        <p>
+                            The Prince Behind the Cold Expression
+                        </p>
+
+                        <a
+                            class="home-character-button"
+                            href="./pages/character-detail.html?id=leon"
+                            data-character-access="leon"
+                        >
+                            View Character
+                        </a>
+                    </div>
+                </article>
+
+                <!-- ETHAN -->
+                <article
+                    class="home-character-card character-card"
+                    data-name="ethan"
+                    data-category="mystery"
+                >
+                    <a
+                        class="home-character-image"
+                        href="./pages/character-detail.html?id=ethan"
+                        data-character-access="ethan"
+                        aria-label="View Ethan"
+                    >
+                        <img
+                            src="./assets/images/Ethan.jpg"
+                            alt="Ethan - Mystery Detective"
+                            loading="lazy"
+                        >
+                    </a>
+
+                    <div class="home-character-content">
+                        <span class="home-character-category">
+                            MYSTERY DETECTIVE
+                        </span>
+
+                        <h3>Ethan</h3>
+
+                        <p>
+                            The Detective Searching for Truth
+                        </p>
+
+                        <a
+                            class="home-character-button"
+                            href="./pages/character-detail.html?id=ethan"
+                            data-character-access="ethan"
+                        >
+                            View Character
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- 04. ABOUT MOGI -->
+        <section class="home-about" id="about">
+
+            <div class="home-about-container">
+
+                <div class="home-about-content">
+                    <span class="eyebrow">DISCOVER MOGI</span>
+
+                    <h2>A World Beyond Imagination</h2>
+
+                    <h3>Where Stories Come Alive.</h3>
+
+                    <p>
+                        MOGI is an AI Novel World where you can discover
+                        unique characters, explore their personalities,
+                        and create meaningful conversations. Every
+                        character brings a different story, waiting for
+                        you to become part of it.
+                    </p>
+
+                    <div class="home-about-highlights">
+
+                        <article class="home-about-item">
+                            <span class="home-about-icon" aria-hidden="true">✧</span>
+
+                            <div>
+                                <h4>A World of Stories</h4>
+                                <p>
+                                    Explore a world filled with different
+                                    characters and stories.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="home-about-item">
+                            <span class="home-about-icon" aria-hidden="true">✦</span>
+
+                            <div>
+                                <h4>Unique AI Characters</h4>
+                                <p>
+                                    Meet characters with their own
+                                    personalities and backgrounds.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="home-about-item">
+                            <span class="home-about-icon" aria-hidden="true">♡</span>
+
+                            <div>
+                                <h4>Your Own Conversation</h4>
+                                <p>
+                                    Experience stories through
+                                    conversations with AI characters.
+                                </p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div
+                    class="home-about-visual"
+                    role="img"
+                    aria-label="Magical book opening into a fantasy world"
+                >
+                    <div class="home-about-glow"></div>
+
+                    <div class="home-about-book">
+                        <span aria-hidden="true">✧</span>
+                        <h3>Once Upon<br>Another World</h3>
+                        <p>Every story begins with a page.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 05. HOW IT WORKS -->
+        <section class="home-how-it-works">
+
+            <div class="home-section-heading">
+                <span class="eyebrow">YOUR JOURNEY</span>
+
+                <h2>Your Story Begins Here</h2>
+
+                <p>
+                    Getting started with MOGI is simple.
+                    Discover a character, explore their world,
+                    and begin your conversation.
+                </p>
+            </div>
+
+            <div class="home-steps-grid">
+
+                <article class="home-step-card">
+                    <span class="home-step-number">01</span>
+                    <span class="home-step-icon" aria-hidden="true">✧</span>
+
+                    <h3>Discover Characters</h3>
+
+                    <p>
+                        Explore available AI characters
+                        and find someone you want to meet.
+                    </p>
+                </article>
+
+                <article class="home-step-card">
+                    <span class="home-step-number">02</span>
+                    <span class="home-step-icon" aria-hidden="true">◇</span>
+
+                    <h3>Explore Character Profiles</h3>
+
+                    <p>
+                        Discover each character's personality,
+                        background, and story.
+                    </p>
+                </article>
+
+                <article class="home-step-card">
+                    <span class="home-step-number">03</span>
+                    <span class="home-step-icon" aria-hidden="true">♡</span>
+
+                    <h3>Start Your Conversation</h3>
+
+                    <p>
+                        Sign in and begin an interactive
+                        conversation with your chosen character.
+                    </p>
+                </article>
+
+                <article class="home-step-card">
+                    <span class="home-step-number">04</span>
+                    <span class="home-step-icon" aria-hidden="true">✦</span>
+
+                    <h3>Continue Your Story</h3>
+
+                    <p>
+                        Return to your Conversation History
+                        and continue an existing story.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- 06. MOGI FEATURES -->
+        <section class="home-mogi-features">
+
+            <div class="home-section-heading">
+                <span class="eyebrow">EXPLORE THE EXPERIENCE</span>
+
+                <h2>Discover What MOGI Can Do</h2>
+
+                <p>
+                    Explore a world of AI characters, meaningful
+                    conversations, and stories you can return to.
+                </p>
+            </div>
+
+            <div class="home-features-grid">
+
+                <article class="home-feature-card">
+                    <span class="home-feature-icon" aria-hidden="true">✧</span>
+
+                    <h3>AI Character Conversations</h3>
+
+                    <p>
+                        Have interactive conversations with
+                        AI characters powered by Gemini.
+                    </p>
+                </article>
+
+                <article class="home-feature-card">
+                    <span class="home-feature-icon" aria-hidden="true">◇</span>
+
+                    <h3>Unique AI Characters</h3>
+
+                    <p>
+                        Discover characters with different
+                        personalities and backgrounds.
+                    </p>
+                </article>
+
+                <article class="home-feature-card">
+                    <span class="home-feature-icon" aria-hidden="true">▤</span>
+
+                    <h3>Character Stories &amp; Profiles</h3>
+
+                    <p>
+                        Explore character details and learn
+                        about their stories before chatting.
+                    </p>
+                </article>
+
+                <article class="home-feature-card">
+                    <span class="home-feature-icon" aria-hidden="true">♡</span>
+
+                    <h3>Conversation History</h3>
+
+                    <p>
+                        View your conversation rooms and
+                        return to continue your stories.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- 07. FINAL CTA -->
+        <section class="home-final-cta">
+
+            <div class="home-final-cta-overlay"></div>
+
+            <div class="home-final-cta-content">
+                <span class="eyebrow">YOUR NEXT ADVENTURE</span>
+
+                <h2>Your Story Is Waiting.</h2>
+
+                <p>
+                    The world of MOGI is filled with characters
+                    waiting to meet you. Choose your character
+                    and begin your own story today.
+                </p>
+
+                <a
+                    href="./pages/characters.html"
+                    class="primary-button"
+                >
+                    Explore Characters
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- 08. FOOTER -->
+    <footer class="footer home-footer">
+
+        <div class="home-footer-grid">
+
+            <div class="home-footer-brand">
+                <p class="home-footer-label">ABOUT MOGI</p>
+
+                <p>
+                    MOGI AI Novel World — discover characters,
+                    explore stories, and create conversations.
+                </p>
+            </div>
+
+            <div class="home-footer-logo">
+                <a href="index.html" class="logo" aria-label="MOGI Home">
+                    MOGI<span>.</span>
+                </a>
+
+                <p>Where Every Character Has a Story.</p>
+            </div>
+
+            <div class="home-footer-links">
+                <p class="home-footer-label">EXPLORE</p>
+
+                <a href="index.html">Home</a>
+                <a href="./pages/characters.html">Characters</a>
+                <a href="./pages/chat-list.html" data-chat-list-access>Chat List</a>
+                <a href="#about">About MOGI</a>
+            </div>
+
+        </div>
+
+        <div class="home-footer-bottom">
+            <p>© 2026 MOGI AI Novel World. All rights reserved.</p>
+        </div>
+
+    </footer>
+
+
+    <!-- JOIN MOGI MODAL -->
+    <div
+        class="join-mogi-modal"
+        id="joinMogiModal"
+        hidden
+    >
+        <div
+            class="join-mogi-backdrop"
+            data-close-join-modal
+        ></div>
+
+        <section
+            class="join-mogi-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="joinMogiTitle"
+            aria-describedby="joinMogiDescription"
+        >
+            <button
+                type="button"
+                class="join-mogi-close"
+                id="joinMogiClose"
+                aria-label="Close dialog"
+            >
+                &times;
+            </button>
+
+            <span class="join-mogi-eyebrow">WELCOME TO MOGI</span>
+
+            <h2 id="joinMogiTitle">Join MOGI</h2>
+
+            <p id="joinMogiDescription">
+                Create an account or log in to explore this character
+                and begin your conversation.
+            </p>
+
+            <div class="join-mogi-actions">
+                <a
+                    class="join-mogi-register"
+                    id="joinMogiRegister"
+                    href="#"
+                >
+                    Create Account
+                </a>
+
+                <a
+                    class="join-mogi-login"
+                    id="joinMogiLogin"
+                    href="#"
+                >
+                    Login
+                </a>
+            </div>
+
+            <button
+                type="button"
+                class="join-mogi-later"
+                id="joinMogiLater"
+            >
+                Maybe Later
+            </button>
+
+            <p
+                class="join-mogi-error"
+                id="joinMogiError"
+                role="alert"
+                hidden
+            ></p>
+        </section>
+    </div>
+    <!-- END JOIN MOGI MODAL -->
+
+
+    <script src="./assets/js/app.js"></script>
+    <script src="./assets/js/auth.js"></script>
+
+</body>
+</html>

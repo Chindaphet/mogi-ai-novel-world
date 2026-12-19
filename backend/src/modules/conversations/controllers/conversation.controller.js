@@ -20,7 +20,7 @@ export async function listConversations(req, res, next) {
 
         res.status(200).json({
             success: true,
-            message: "Conversation list retrieved successfully.",
+            message: "Đã tải danh sách cuộc trò chuyện thành công.",
             data: {
                 conversations,
             },
@@ -42,7 +42,7 @@ export async function createConversation(req, res, next) {
 
         res.status(201).json({
             success: true,
-            message: "Conversation created successfully.",
+            message: "Đã tạo cuộc trò chuyện thành công.",
             data: {
                 conversation,
             },
@@ -65,7 +65,7 @@ export async function getHistory(req, res, next) {
 
         res.status(200).json({
             success: true,
-            message: "Conversation history retrieved successfully.",
+            message: "Đã tải lịch sử trò chuyện thành công.",
             data: result,
         });
     } catch (error) {
@@ -88,7 +88,7 @@ export async function sendMessage(req, res, next) {
 
         res.status(201).json({
             success: true,
-            message: "Message sent successfully.",
+            message: "Đã gửi tin nhắn thành công.",
             data: result,
         });
     } catch (error) {
@@ -109,7 +109,7 @@ export async function deleteConversation(req, res, next) {
 
         res.status(200).json({
             success: true,
-            message: "Conversation deleted successfully.",
+            message: "Đã xóa cuộc trò chuyện thành công.",
             data: result,
         });
     } catch (error) {
@@ -128,7 +128,7 @@ export async function clearHistory(req, res, next) {
 
         res.status(200).json({
             success: true,
-            message: "Conversation history cleared successfully.",
+            message: "Đã xóa lịch sử trò chuyện thành công.",
             data: result,
         });
     } catch (error) {

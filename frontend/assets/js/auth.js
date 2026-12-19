@@ -1,3 +1,4 @@
+﻿
 "use strict";
 
 /* ========================================
@@ -47,7 +48,7 @@ async function sendAuthRequest(endpoint, payload) {
         });
     } catch (error) {
         throw new Error(
-            "Unable to connect to MOGI server. Please try again."
+            "Không thể kết nối đến máy chủ MOGI. Vui lòng thử lại."
         );
     }
 
@@ -56,12 +57,12 @@ async function sendAuthRequest(endpoint, payload) {
     try {
         result = await response.json();
     } catch (error) {
-        throw new Error("The server returned an invalid response.");
+        throw new Error("Máy chủ trả về phản hồi không hợp lệ.");
     }
 
     if (!response.ok || result.success === false) {
         throw new Error(
-            result.message || `Request failed (${response.status}).`
+            result.message || `Yêu cầu thất bại (${response.status}).`
         );
     }
 
@@ -97,7 +98,7 @@ function setFormLoading(form, loading, buttonText) {
 
     if (loading) {
         submitButton.disabled = true;
-        submitButton.textContent = "Please wait...";
+        submitButton.textContent = "Vui lòng chờ...";
         return;
     }
 
@@ -170,14 +171,14 @@ async function initializeHomeAuthState() {
         }
 
         if (!response.ok) {
-            throw new Error("Unable to verify authentication.");
+            throw new Error("Không thể xác minh trạng thái xác thực.");
         }
 
         const result = await response.json();
         const user = result?.data?.user;
 
         if (result.success !== true || !user) {
-            throw new Error("Invalid authentication response.");
+            throw new Error("Phản hồi xác thực không hợp lệ.");
         }
 
         renderAuthenticatedNavigation(nav, user);
@@ -192,7 +193,7 @@ function createGetStartedButton() {
 
     button.type = "button";
     button.className = "nav-button";
-    button.textContent = "Get Started";
+    button.textContent = "Bắt đầu";
     button.style.cursor = "pointer";
 
     button.addEventListener("click", () => {
@@ -224,14 +225,14 @@ function renderAuthenticatedNavigation(nav, user) {
     const logoutButton = document.createElement("button");
     logoutButton.type = "button";
     logoutButton.className = "nav-button";
-    logoutButton.textContent = "Logout";
+    logoutButton.textContent = "Đăng xuất";
     logoutButton.style.background = "transparent";
     logoutButton.style.color = "inherit";
     logoutButton.style.cursor = "pointer";
 
     logoutButton.addEventListener("click", async () => {
         logoutButton.disabled = true;
-        logoutButton.textContent = "Signing out...";
+        logoutButton.textContent = "Đang đăng xuất...";
 
         try {
             const response = await fetch(
@@ -251,14 +252,14 @@ function renderAuthenticatedNavigation(nav, user) {
 
             if (!response.ok || result.success !== true) {
                 throw new Error(
-                    result.message || "Logout failed."
+                    result.message || "Đăng xuất thất bại."
                 );
             }
 
             renderGuestNavigation(nav);
         } catch (error) {
             logoutButton.disabled = false;
-            logoutButton.textContent = "Logout";
+            logoutButton.textContent = "Đăng xuất";
 
             let status = nav.querySelector("[data-auth-error]");
 
@@ -269,7 +270,7 @@ function renderAuthenticatedNavigation(nav, user) {
                 nav.appendChild(status);
             }
 
-            status.textContent = "Logout failed. Please try again.";
+            status.textContent = "Đăng xuất thất bại. Vui lòng thử lại.";
 
             console.error("Home logout failed:", error);
         }
@@ -280,7 +281,7 @@ function renderAuthenticatedNavigation(nav, user) {
 
 function renderUnavailableNavigation(nav) {
     const status = document.createElement("span");
-    status.textContent = "Authentication unavailable";
+    status.textContent = "Không thể xác thực";
     status.setAttribute("role", "status");
 
     nav.replaceChildren(
@@ -308,7 +309,7 @@ function initializeLoginForm(form) {
         if (!identifier || !password) {
             showAuthMessage(
                 message,
-                "Please enter your username/email and password."
+                "Vui lòng nhập tên người dùng/email và mật khẩu."
             );
             return;
         }
@@ -316,12 +317,12 @@ function initializeLoginForm(form) {
         if (identifier.length > 255 || password.length < 8) {
             showAuthMessage(
                 message,
-                "Please check your login information."
+                "Vui lòng kiểm tra thông tin đăng nhập."
             );
             return;
         }
 
-        setFormLoading(form, true, "Sign In");
+        setFormLoading(form, true, "Đăng nhập");
 
         try {
             await sendAuthRequest("login", {
@@ -332,7 +333,7 @@ function initializeLoginForm(form) {
             window.location.assign(getSafeNextUrl());
         } catch (error) {
             showAuthMessage(message, error.message);
-            setFormLoading(form, false, "Sign In");
+            setFormLoading(form, false, "Đăng nhập");
         }
     });
 }
@@ -360,7 +361,7 @@ function initializeRegisterForm(form) {
         if (!username || !email || !displayName || !password) {
             showAuthMessage(
                 message,
-                "Please complete all required fields."
+                "Vui lòng điền đầy đủ các trường bắt buộc."
             );
             return;
         }
@@ -368,7 +369,7 @@ function initializeRegisterForm(form) {
         if (username.length < 3 || username.length > 30) {
             showAuthMessage(
                 message,
-                "Username must be between 3 and 30 characters."
+                "Tên người dùng phải có từ 3 đến 30 ký tự."
             );
             return;
         }
@@ -376,7 +377,7 @@ function initializeRegisterForm(form) {
         if (email.length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             showAuthMessage(
                 message,
-                "Please enter a valid email address."
+                "Vui lòng nhập địa chỉ email hợp lệ."
             );
             return;
         }
@@ -384,7 +385,7 @@ function initializeRegisterForm(form) {
         if (displayName.length > 50) {
             showAuthMessage(
                 message,
-                "Display Name must not exceed 50 characters."
+                "Tên hiển thị không được vượt quá 50 ký tự."
             );
             return;
         }
@@ -392,12 +393,12 @@ function initializeRegisterForm(form) {
         if (password.length < 8) {
             showAuthMessage(
                 message,
-                "Password must contain at least 8 characters."
+                "Mật khẩu phải có ít nhất 8 ký tự."
             );
             return;
         }
 
-        setFormLoading(form, true, "Create Account");
+        setFormLoading(form, true, "Tạo tài khoản");
 
         try {
             await sendAuthRequest("register", {
@@ -410,7 +411,7 @@ function initializeRegisterForm(form) {
             window.location.assign(getSafeNextUrl());
         } catch (error) {
             showAuthMessage(message, error.message);
-            setFormLoading(form, false, "Create Account");
+            setFormLoading(form, false, "Tạo tài khoản");
         }
     });
 }

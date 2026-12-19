@@ -33,7 +33,7 @@ export async function register(req, res, next) {
 
         return res.status(201).json({
             success: true,
-            message: "Registration successful.",
+            message: "Đăng ký tài khoản thành công.",
             data: {
                 user: result.user,
                 expiresAt: result.session.expiresAt,
@@ -62,7 +62,7 @@ export async function login(req, res, next) {
 
         return res.status(200).json({
             success: true,
-            message: "Login successful.",
+            message: "Đăng nhập thành công.",
             data: {
                 user: result.user,
                 expiresAt: result.session.expiresAt,
@@ -92,7 +92,7 @@ export async function logout(req, res, next) {
 
         return res.status(200).json({
             success: true,
-            message: "Logout successful.",
+            message: "Đăng xuất thành công.",
         });
     } catch (error) {
         next(error);

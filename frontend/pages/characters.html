@@ -1,12 +1,12 @@
-
+﻿```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b0714">
 
-    <title>Discover Characters - MOGI</title>
+    <title>Khám phá nhân vật - MOGI</title>
 
     <link rel="stylesheet" href="../assets/css/style.css">
     <script>
@@ -52,7 +52,7 @@
             document.documentElement.style.visibility = "";
 
             window.alert(
-                "Unable to verify your session. Please check that the MOGI server is running and reload this page."
+                "Không thể xác minh phiên đăng nhập. Vui lòng kiểm tra xem máy chủ MOGI có đang hoạt động hay không, sau đó tải lại trang."
             );
         });
     })();
@@ -64,24 +64,24 @@
         <a href="../index.html" class="logo">MOGI<span>.</span></a>
 
         <nav class="nav-links">
-            <a href="../index.html">Home</a>
-            <a href="characters.html" class="active">Characters</a>
-            <a href="../index.html#about">About</a>
+            <a href="../index.html">Trang chủ</a>
+            <a href="characters.html" class="active">Nhân vật</a>
+            <a href="../index.html#about">Giới thiệu</a>
         </nav>
 
-        <a href="../index.html" class="nav-button">Back to Home</a>
+        <a href="../index.html" class="nav-button">Quay về trang chủ</a>
     </header>
 
     <main class="characters-page">
 
         <section class="characters-heading">
-            <span class="eyebrow">FIND YOUR COMPANION</span>
+            <span class="eyebrow">TÌM NGƯỜI ĐỒNG HÀNH CỦA BẠN</span>
 
-            <h1>Discover <span>Characters</span></h1>
+            <h1>Khám phá <span>Nhân vật</span></h1>
 
             <p>
-                Every character has a story.
-                Find someone you want to meet.
+                Mỗi nhân vật đều có một câu chuyện riêng.
+                Hãy tìm một người mà bạn muốn gặp gỡ.
             </p>
         </section>
 
@@ -89,15 +89,15 @@
             <input
                 type="search"
                 id="characterSearch"
-                placeholder="Search characters..."
-                aria-label="Search characters"
+                placeholder="Tìm kiếm nhân vật..."
+                aria-label="Tìm kiếm nhân vật"
             >
 
-            <select id="characterCategory" aria-label="Filter by category">
-                <option value="all">All Categories</option>
+            <select id="characterCategory" aria-label="Lọc theo danh mục">
+                <option value="all">Tất cả danh mục</option>
                 <option value="fantasy">Fantasy</option>
-                <option value="romance">Romance</option>
-                <option value="mystery">Mystery</option>
+                <option value="romance">Lãng mạn</option>
+                <option value="mystery">Bí ẩn</option>
             </select>
         </section>
 
@@ -115,13 +115,13 @@
                     <span class="character-category">FANTASY</span>
                     <h2>Aria</h2>
                     <p>
-                        A mysterious mage who guards
-                        the secrets of an ancient kingdom.
+                        Một nữ pháp sư bí ẩn bảo vệ
+                        những bí mật của vương quốc cổ đại.
                     </p>
 
                     <button class="character-button"
                         data-character="aria">
-                        View Character
+                        Xem nhân vật
                     </button>
                 </div>
             </article>
@@ -135,16 +135,16 @@
                 </div>
 
                 <div class="character-info">
-                    <span class="character-category">ROMANCE</span>
+                    <span class="character-category">LÃNG MẠN</span>
                     <h2>Leon</h2>
                     <p>
-                        A quiet prince hiding his feelings
-                        behind a cold expression.
+                        Một vị hoàng tử trầm lặng luôn che giấu cảm xúc
+                        sau vẻ ngoài lạnh lùng.
                     </p>
 
                     <button class="character-button"
                         data-character="leon">
-                        View Character
+                        Xem nhân vật
                     </button>
                 </div>
             </article>
@@ -158,16 +158,16 @@
                 </div>
 
                 <div class="character-info">
-                    <span class="character-category">MYSTERY</span>
+                    <span class="character-category">BÍ ẨN</span>
                     <h2>Ethan</h2>
                     <p>
-                        A detective searching for the truth
-                        behind a forgotten mystery.
+                        Một thám tử đang tìm kiếm sự thật
+                        đằng sau một bí ẩn bị lãng quên.
                     </p>
 
                     <button class="character-button"
                         data-character="ethan">
-                        View Character
+                        Xem nhân vật
                     </button>
                 </div>
             </article>
@@ -175,7 +175,7 @@
         </section>
 
         <p id="emptyMessage" hidden>
-            No characters found.
+            Không tìm thấy nhân vật nào.
         </p>
 
     </main>
@@ -202,18 +202,18 @@
                 type="button"
                 class="join-mogi-close"
                 id="joinMogiClose"
-                aria-label="Close dialog"
+                aria-label="Đóng hộp thoại"
             >
                 &times;
             </button>
 
-            <span class="join-mogi-eyebrow">WELCOME TO MOGI</span>
+            <span class="join-mogi-eyebrow">CHÀO MỪNG ĐẾN VỚI MOGI</span>
 
-            <h2 id="joinMogiTitle">Join MOGI</h2>
+            <h2 id="joinMogiTitle">Tham gia MOGI</h2>
 
             <p id="joinMogiDescription">
-                Create an account or log in to explore this character
-                and begin your conversation.
+                Hãy tạo tài khoản hoặc đăng nhập để khám phá nhân vật này
+                và bắt đầu cuộc trò chuyện của bạn.
             </p>
 
             <div class="join-mogi-actions">
@@ -222,7 +222,7 @@
                     id="joinMogiRegister"
                     href="#"
                 >
-                    Create Account
+                    Tạo tài khoản
                 </a>
 
                 <a
@@ -230,7 +230,7 @@
                     id="joinMogiLogin"
                     href="#"
                 >
-                    Login
+                    Đăng nhập
                 </a>
             </div>
 
@@ -239,7 +239,7 @@
                 class="join-mogi-later"
                 id="joinMogiLater"
             >
-                Maybe Later
+                Để sau
             </button>
 
             <p
@@ -253,9 +253,10 @@
     <!-- END JOIN MOGI MODAL -->
     <footer class="footer">
         <a href="../index.html" class="logo">MOGI<span>.</span></a>
-        <p>© 2026 MOGI AI Novel World. All rights reserved.</p>
+        <p>© 2026 MOGI AI Novel World. Bảo lưu mọi quyền.</p>
     </footer>
 
     <script src="../assets/js/app.js"></script>
 </body>
 </html>
+```

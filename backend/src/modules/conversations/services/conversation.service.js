@@ -25,13 +25,13 @@ export class ConversationError extends Error {
 
 function validateCharacterId(characterId) {
     if (!ALLOWED_CHARACTERS.includes(characterId)) {
-        throw new ConversationError("Invalid character ID.", 400);
+        throw new ConversationError("ID nhân vật không hợp lệ.", 400);
     }
 }
 
 function validateUserId(userId) {
     if (typeof userId !== "string" || !userId.trim()) {
-        throw new ConversationError("Authentication required.", 401);
+        throw new ConversationError("Yêu cầu xác thực.", 401);
     }
 }
 
@@ -40,19 +40,19 @@ function validateConversationId(conversationId) {
         typeof conversationId !== "string" ||
         !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(conversationId)
     ) {
-        throw new ConversationError("Invalid conversation ID.", 400);
+        throw new ConversationError("ID cuộc trò chuyện không hợp lệ.", 400);
     }
 }
 function validateMessage(content) {
     if (typeof content !== "string" || !content.trim()) {
-        throw new ConversationError("Message cannot be empty.", 400);
+        throw new ConversationError("Tin nhắn không được để trống.", 400);
     }
 
     const normalized = content.trim();
 
     if (normalized.length > 5000) {
         throw new ConversationError(
-            "Message must not exceed 5000 characters.",
+            "Tin nhắn không được vượt quá 5000 ký tự.",
             400
         );
     }
@@ -98,7 +98,7 @@ export async function getConversationHistory(
         );
 
         if (!conversation) {
-            throw new ConversationError("Conversation not found.", 404);
+            throw new ConversationError("Không tìm thấy cuộc trò chuyện.", 404);
         }
     } else {
         conversation = await findLatestConversation(
@@ -147,7 +147,7 @@ export async function sendConversationMessage(
         );
 
         if (!existingConversation) {
-            throw new ConversationError("Conversation not found.", 404);
+            throw new ConversationError("Không tìm thấy cuộc trò chuyện.", 404);
         }
     } else {
         // Backward compatibility for the existing chat page.
@@ -255,7 +255,7 @@ export async function deleteSingleConversation(
     );
 
     if (deletedCount === 0) {
-        throw new ConversationError("Conversation not found.", 404);
+        throw new ConversationError("Không tìm thấy cuộc trò chuyện.", 404);
     }
 
     return {

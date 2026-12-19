@@ -15,7 +15,7 @@ export function validateLoginInput(input) {
     ) {
         return {
             valid: false,
-            errors: ["Login data must be an object."],
+            errors: ["Thông tin đăng nhập phải ở dạng đối tượng."],
             data: null,
         };
     }
@@ -24,27 +24,27 @@ export function validateLoginInput(input) {
 
     // Email or username
     if (typeof identifier !== "string") {
-        errors.push("Email or username is required.");
+        errors.push("Vui lòng nhập email hoặc tên người dùng.");
     } else {
         const normalizedIdentifier = identifier.trim();
 
         if (normalizedIdentifier.length === 0) {
-            errors.push("Email or username is required.");
+            errors.push("Vui lòng nhập email hoặc tên người dùng.");
         }
 
         if (normalizedIdentifier.length > IDENTIFIER_MAX_LENGTH) {
             errors.push(
-                `Email or username must not exceed ${IDENTIFIER_MAX_LENGTH} characters.`
+                `Email hoặc tên người dùng không được vượt quá ${IDENTIFIER_MAX_LENGTH} ký tự.`
             );
         }
     }
 
     // Password
     if (typeof password !== "string") {
-        errors.push("Password is required.");
+        errors.push("Vui lòng nhập mật khẩu.");
     } else if (password.length < PASSWORD_MIN_LENGTH) {
         errors.push(
-            `Password must contain at least ${PASSWORD_MIN_LENGTH} characters.`
+            `Mật khẩu phải có ít nhất ${PASSWORD_MIN_LENGTH} ký tự.`
         );
     }
 

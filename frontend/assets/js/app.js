@@ -1,4 +1,4 @@
-
+﻿
 /* ========================================
    MOGI - AI NOVEL WORLD
    Main JavaScript
@@ -129,32 +129,32 @@ function initializeCharacterProfile() {
     const characters = {
         aria: {
             name: "Aria",
-            category: "FANTASY CHARACTER",
-            tagline: "Guardian of the Ancient Kingdom",
+            category: "NHÂN VẬT GIẢ TƯỞNG",
+            tagline: "Người bảo vệ vương quốc cổ đại",
             symbol: "✦",
-            description: "Aria is a mysterious mage who guards the secrets of an ancient kingdom.",
-            personality: "Intelligent, mysterious, kind-hearted, and deeply protective of those she trusts.",
-            background: "Born in an ancient magical kingdom, Aria has spent years protecting its secrets.",
+            description: "Aria là một nữ pháp sư bí ẩn, người bảo vệ những bí mật của một vương quốc cổ đại.",
+            personality: "Thông minh, bí ẩn, tốt bụng và luôn hết lòng bảo vệ những người mà cô tin tưởng.",
+            background: "Sinh ra tại một vương quốc phép thuật cổ xưa, Aria đã dành nhiều năm để bảo vệ những bí mật của nơi này.",
             theme: "aria-art", image: "../assets/images/Aria.jpg"
         },
         leon: {
             name: "Leon",
-            category: "ROMANCE CHARACTER",
-            tagline: "The Prince Behind the Cold Expression",
+            category: "NHÂN VẬT LÃNG MẠN",
+            tagline: "Hoàng tử ẩn sau vẻ ngoài lạnh lùng",
             symbol: "♛",
-            description: "Leon is a quiet prince who rarely shows his emotions to others.",
-            personality: "Reserved, intelligent, loyal, protective, and secretly affectionate.",
-            background: "As the crown prince, Leon has spent his life fulfilling royal expectations while hiding his true feelings.",
+            description: "Leon là một hoàng tử trầm lặng, hiếm khi thể hiện cảm xúc của mình với người khác.",
+            personality: "Kiệm lời, thông minh, trung thành, chu đáo và âm thầm dịu dàng.",
+            background: "Là thái tử của vương quốc, Leon đã dành cả cuộc đời để thực hiện những kỳ vọng hoàng gia, đồng thời che giấu cảm xúc thật của mình.",
             theme: "leon-art", image: "../assets/images/Leon.jpg"
         },
         ethan: {
             name: "Ethan",
-            category: "MYSTERY CHARACTER",
-            tagline: "The Detective Searching for Truth",
+            category: "NHÂN VẬT BÍ ẨN",
+            tagline: "Thám tử truy tìm sự thật",
             symbol: "☾",
-            description: "Ethan is a detective investigating a mysterious case from the past.",
-            personality: "Observant, analytical, calm, curious, and determined.",
-            background: "After discovering an unexplained event, Ethan dedicated his life to uncovering the truth.",
+            description: "Ethan là một thám tử đang điều tra một vụ án bí ẩn xảy ra trong quá khứ.",
+            personality: "Tinh ý, có óc phân tích, điềm tĩnh, tò mò và quyết đoán.",
+            background: "Sau khi phát hiện một sự kiện không thể lý giải, Ethan đã dành cả cuộc đời để tìm ra sự thật.",
             theme: "ethan-art", image: "../assets/images/Ethan.jpg"
         }
     };
@@ -164,9 +164,9 @@ function initializeCharacterProfile() {
     const character = characters[characterId];
 
     if (!character) {
-        profileName.textContent = "Character Not Found";
+        profileName.textContent = "Không tìm thấy nhân vật";
         document.getElementById("profileDescription").textContent =
-            "The requested character could not be found.";
+            "Không tìm thấy nhân vật mà bạn yêu cầu.";
         document.getElementById("profileTagline").textContent = "";
         document.getElementById("profilePersonality").textContent = "";
         document.getElementById("profileBackground").textContent = "";
@@ -181,7 +181,7 @@ function initializeCharacterProfile() {
     document.getElementById("profileTagline").textContent = character.tagline;
     const profileImage = document.getElementById("profileImage");
     profileImage.src = character.image;
-    profileImage.alt = `${character.name} character portrait`;
+    profileImage.alt = `Ảnh chân dung nhân vật ${character.name}`;
     document.getElementById("profileDescription").textContent = character.description;
     document.getElementById("profilePersonality").textContent = character.personality;
     document.getElementById("profileBackground").textContent = character.background;
@@ -211,7 +211,7 @@ function initializeCharacterProfile() {
             console.error("Unable to start conversation:", error);
 
             window.alert(
-                "Unable to verify your session. Please check that the MOGI server is running and try again."
+                "Không thể xác minh phiên đăng nhập của bạn. Vui lòng kiểm tra xem máy chủ MOGI có đang hoạt động hay không và thử lại."
             );
 
             startButton.disabled = false;
@@ -323,7 +323,7 @@ function openJoinMogiModal(detailUrl, errorMessage = "") {
         console.error("Join MOGI modal has not been added to this page.");
         window.alert(
             errorMessage ||
-            "Please try again after the page has been updated."
+            "Vui lòng thử lại sau khi trang được cập nhật."
         );
         return;
     }
@@ -411,7 +411,7 @@ async function handleCharacterAccess(characterId, event) {
 
         openJoinMogiModal(
             null,
-            "Unable to verify your session. Please check that the MOGI server is running and try again."
+            "Không thể xác minh phiên đăng nhập của bạn. Vui lòng kiểm tra xem máy chủ MOGI có đang hoạt động hay không và thử lại."
         );
     }
 }
@@ -498,7 +498,7 @@ function initializeChatListNavigation() {
 
             openJoinMogiModal(
                 null,
-                "Unable to verify your session. Please try again."
+                "Không thể xác minh phiên đăng nhập của bạn. Vui lòng thử lại."
             );
         }
     });
@@ -521,29 +521,29 @@ function initializeChatRoom() {
     const characters = {
         aria: {
             name: "Aria",
-            category: "Fantasy Mage",
-            description: "A mysterious mage who carries the secrets of an ancient magical world.",
-            personality: "Intelligent, mysterious, kind-hearted, and protective of those she trusts.",
+            category: "Pháp sư giả tưởng",
+            description: "Một nữ pháp sư bí ẩn nắm giữ những bí mật của thế giới phép thuật cổ xưa.",
+            personality: "Thông minh, bí ẩn, tốt bụng và luôn bảo vệ những người mà cô tin tưởng.",
             symbol: "✦",
-            greeting: "Welcome, traveler. I have been waiting for you. What brings you to this magical world?"
+            greeting: "Chào mừng bạn, lữ khách. Ta đã chờ bạn từ lâu. Điều gì đưa bạn đến thế giới phép thuật này?"
         },
 
         leon: {
             name: "Leon",
-            category: "Romance Prince",
-            description: "A prince whose calm appearance hides a complicated heart.",
-            personality: "Reserved, intelligent, loyal, protective, and secretly affectionate.",
+            category: "Hoàng tử lãng mạn",
+            description: "Một hoàng tử có vẻ ngoài điềm tĩnh nhưng ẩn chứa một trái tim phức tạp.",
+            personality: "Kiệm lời, thông minh, trung thành, chu đáo và âm thầm dịu dàng.",
             symbol: "♛",
-            greeting: "You finally came. I was beginning to wonder when I would see you again."
+            greeting: "Cuối cùng em cũng đến. Ta đã bắt đầu tự hỏi khi nào mới được gặp lại em."
         },
 
         ethan: {
             name: "Ethan",
-            category: "Mystery Detective",
-            description: "A detective who notices details that others often overlook.",
-            personality: "Observant, analytical, calm, curious, and determined.",
+            category: "Thám tử bí ẩn",
+            description: "Một thám tử luôn chú ý đến những chi tiết mà người khác thường bỏ qua.",
+            personality: "Tinh ý, có óc phân tích, điềm tĩnh, tò mò và quyết đoán.",
             symbol: "⌕",
-            greeting: "Interesting. I wasn't expecting you. Perhaps you can help me solve a mystery."
+            greeting: "Thú vị thật. Tôi không ngờ bạn sẽ đến. Có lẽ bạn có thể giúp tôi giải quyết một bí ẩn."
         }
     };
 
@@ -574,7 +574,7 @@ function initializeChatRoom() {
     if (toggleName) toggleName.textContent = character.name;
 
     // Browser title and character identity
-    document.title = `${character.name} - MOGI Conversation`;
+    document.title = `${character.name} - Trò chuyện trên MOGI`;
 
     document.body.dataset.character = characterId;
 
@@ -645,7 +645,7 @@ function initializeChatMessaging() {
 
         if (!response.ok || !result?.success) {
             const error = new Error(
-                result?.message || `Conversation API failed (${response.status}).`
+                result?.message || `Yêu cầu API cuộc trò chuyện thất bại (${response.status}).`
             );
             error.status = response.status;
             throw error;
@@ -698,7 +698,7 @@ function initializeChatMessaging() {
     function showWelcomeMessage() {
         addMessage(
             characterName,
-            "Hello! I'm glad you're here. Let's begin our story.",
+            "Xin chào! Rất vui khi bạn có mặt ở đây. Hãy cùng bắt đầu câu chuyện của chúng ta nhé.",
             "ai-message"
         );
     }
@@ -719,7 +719,7 @@ function initializeChatMessaging() {
             ) return;
 
             if (item.sender === "USER") {
-                addMessage("You", item.content, "user-message");
+                addMessage("Bạn", item.content, "user-message");
             } else {
                 addMessage(characterName, item.content, "ai-message");
             }
@@ -810,7 +810,7 @@ function initializeChatMessaging() {
             }
 
             messages.textContent =
-                "Unable to load conversation history. Please check the MOGI server and reload this page.";
+                "Không thể tải lịch sử trò chuyện. Vui lòng kiểm tra máy chủ MOGI và tải lại trang này.";
 
             historyReady = false;
             setControlsDisabled(true);
@@ -837,7 +837,7 @@ function initializeChatMessaging() {
                 return;
             }
 
-            addMessage("You", text, "user-message");
+            addMessage("Bạn", text, "user-message");
             optimisticMessage = messages.lastElementChild;
 
             input.value = "";
@@ -862,7 +862,7 @@ function initializeChatMessaging() {
             }
 
             if (!Array.isArray(data.messages)) {
-                throw new Error("Invalid message response from server.");
+                throw new Error("Phản hồi tin nhắn từ máy chủ không hợp lệ.");
             }
 
             data.messages.forEach((item) => {
@@ -896,7 +896,7 @@ function initializeChatMessaging() {
             input.focus();
 
             window.alert(
-                `Unable to send message. ${error.message}\nYour message has not been confirmed as saved.`
+                `Không thể gửi tin nhắn. ${error.message}\nTin nhắn của bạn chưa được xác nhận là đã lưu.`
             );
         } finally {
             isBusy = false;
@@ -936,7 +936,7 @@ function initializeChatMessaging() {
             }
 
             window.alert(
-                `Unable to delete conversation. ${error.message}\nThe conversation has not been confirmed as deleted.`
+                `Không thể xóa cuộc trò chuyện. ${error.message}\nCuộc trò chuyện chưa được xác nhận là đã xóa.`
             );
         } finally {
             isBusy = false;
@@ -951,10 +951,10 @@ function initializeChatMessaging() {
         const title = modal.querySelector("#confirmTitle");
         const message = modal.querySelector("#confirmMessage");
 
-        if (title) title.textContent = "Delete Conversation?";
+        if (title) title.textContent = "Xóa cuộc trò chuyện?";
         if (message) {
             message.textContent =
-                "Are you sure you want to delete this conversation room?";
+                "Bạn có chắc chắn muốn xóa phòng trò chuyện này không?";
         }
     }
 
@@ -1069,7 +1069,7 @@ async function initializeChatWithAuthentication() {
         console.error("Chat session verification failed:", error);
 
         chatMessages.textContent =
-            "Unable to verify your session. Please check that the MOGI server is running and reload this page.";
+            "Không thể xác minh phiên đăng nhập của bạn. Vui lòng kiểm tra xem máy chủ MOGI có đang hoạt động hay không và tải lại trang này.";
 
         const chatForm = document.getElementById("chatForm");
         const chatInput = document.getElementById("chatInput");
@@ -1163,19 +1163,19 @@ function initializeChatList() {
     const characters = {
         aria: {
             name: "Aria",
-            category: "Fantasy Mage",
+            category: "Pháp sư giả tưởng",
             symbol: "✦",
             image: "../assets/images/Aria.jpg"
         },
         leon: {
             name: "Leon",
-            category: "Romance Prince",
+            category: "Hoàng tử lãng mạn",
             symbol: "♛",
             image: "../assets/images/Leon.jpg"
         },
         ethan: {
             name: "Ethan",
-            category: "Mystery Detective",
+            category: "Thám tử bí ẩn",
             symbol: "⌕",
             image: "../assets/images/Ethan.jpg"
         }
@@ -1218,7 +1218,7 @@ function initializeChatList() {
 
         if (!response.ok || !result?.success) {
             const error = new Error(
-                result?.message || `Request failed (${response.status}).`
+                result?.message || `Yêu cầu thất bại (${response.status}).`
             );
             error.status = response.status;
             throw error;
@@ -1253,11 +1253,11 @@ function initializeChatList() {
             empty.className = "conversation-empty";
 
             const heading = document.createElement("h3");
-            heading.textContent = "No conversations yet";
+            heading.textContent = "Chưa có cuộc trò chuyện nào";
 
             const description = document.createElement("p");
             description.textContent =
-                "Choose a character above to begin a new story.";
+                "Hãy chọn một nhân vật ở phía trên để bắt đầu câu chuyện mới.";
 
             empty.append(heading, description);
             list.appendChild(empty);
@@ -1281,7 +1281,7 @@ function initializeChatList() {
             const image = document.createElement("img");
             image.className = "conversation-avatar";
             image.src = character.image;
-            image.alt = `${character.name} character portrait`;
+            image.alt = `Ảnh chân dung nhân vật ${character.name}`;
 
             const details = document.createElement("span");
             details.className = "conversation-details";
@@ -1296,7 +1296,7 @@ function initializeChatList() {
             const preview = document.createElement("span");
             preview.className = "conversation-preview";
             preview.textContent =
-                conversation.latest_message || conversation.title || "New Chat";
+                conversation.latest_message || conversation.title || "Cuộc trò chuyện mới";
 
             const date = document.createElement("span");
             date.className = "conversation-date";
@@ -1318,14 +1318,14 @@ function initializeChatList() {
             const deleteButton = document.createElement("button");
             deleteButton.type = "button";
             deleteButton.className = "conversation-delete";
-            deleteButton.textContent = "Delete";
+            deleteButton.textContent = "Xóa";
             deleteButton.setAttribute(
                 "aria-label",
-                `Delete ${character.name} conversation`
+                `Xóa cuộc trò chuyện với ${character.name}`
             );
 
             deleteButton.addEventListener("click", async () => {
-                if (!window.confirm("Delete this conversation room? This action cannot be undone.")) {
+                if (!window.confirm("Bạn có chắc chắn muốn xóa phòng trò chuyện này không? Hành động này không thể hoàn tác.")) {
                     return;
                 }
 
@@ -1346,7 +1346,7 @@ function initializeChatList() {
                         return;
                     }
 
-                    window.alert(`Unable to delete conversation. ${error.message}`);
+                    window.alert(`Không thể xóa cuộc trò chuyện. ${error.message}`);
                     deleteButton.disabled = false;
                 }
             });
@@ -1358,7 +1358,7 @@ function initializeChatList() {
     }
 
     async function loadConversations() {
-        setStatus("Loading conversations...");
+        setStatus("Đang tải danh sách cuộc trò chuyện...");
 
         try {
             const data = await apiRequest("/conversations");
@@ -1369,7 +1369,7 @@ function initializeChatList() {
                 ? data.conversations.length
                 : 0;
 
-            setStatus(`${count} conversation${count === 1 ? "" : "s"}`);
+            setStatus(`${count} cuộc trò chuyện`);
         } catch (error) {
             console.error("Unable to load conversations:", error);
 
@@ -1379,7 +1379,7 @@ function initializeChatList() {
             }
 
             setStatus(
-                "Unable to load conversations. Please check the MOGI server and reload this page.",
+                "Không thể tải danh sách cuộc trò chuyện. Vui lòng kiểm tra máy chủ MOGI và tải lại trang này.",
                 true
             );
         }
@@ -1394,7 +1394,7 @@ function initializeChatList() {
             }
 
             button.disabled = true;
-            setStatus(`Creating a new ${characters[characterId].name} conversation...`);
+            setStatus(`Đang tạo cuộc trò chuyện mới với ${characters[characterId].name}...`);
 
             try {
                 const data = await apiRequest(
@@ -1406,7 +1406,7 @@ function initializeChatList() {
                     data.conversation?.conversation_id;
 
                 if (!conversationId) {
-                    throw new Error("The server did not return a conversation ID.");
+                    throw new Error("Máy chủ không trả về ID cuộc trò chuyện.");
                 }
 
                 openConversation(characterId, conversationId);
@@ -1418,7 +1418,7 @@ function initializeChatList() {
                     return;
                 }
 
-                setStatus(`Unable to create conversation. ${error.message}`, true);
+                setStatus(`Không thể tạo cuộc trò chuyện. ${error.message}`, true);
                 button.disabled = false;
             }
         });
@@ -1435,7 +1435,7 @@ function initializeChatList() {
         })
         .catch((error) => {
             console.error("Chat List session verification failed:", error);
-            setStatus("Unable to verify your session.", true);
+            setStatus("Không thể xác minh phiên đăng nhập của bạn.", true);
         });
 }
 

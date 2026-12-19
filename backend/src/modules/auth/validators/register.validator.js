@@ -20,7 +20,7 @@ export function validateRegisterInput(input) {
     ) {
         return {
             valid: false,
-            errors: ["Registration data must be an object."],
+            errors: ["Dữ liệu đăng ký phải ở dạng đối tượng."],
             data: null,
         };
     }
@@ -34,26 +34,26 @@ export function validateRegisterInput(input) {
 
     // Username
     if (typeof username !== "string") {
-        errors.push("Username is required.");
+        errors.push("Vui lòng nhập tên người dùng.");
     } else {
         const normalizedUsername = username.trim();
 
         if (normalizedUsername.length < USERNAME_MIN_LENGTH) {
             errors.push(
-                `Username must contain at least ${USERNAME_MIN_LENGTH} characters.`
+                `Tên người dùng phải có ít nhất ${USERNAME_MIN_LENGTH} ký tự.`
             );
         }
 
         if (normalizedUsername.length > USERNAME_MAX_LENGTH) {
             errors.push(
-                `Username must not exceed ${USERNAME_MAX_LENGTH} characters.`
+                `Tên người dùng không được vượt quá ${USERNAME_MAX_LENGTH} ký tự.`
             );
         }
     }
 
     // Email
     if (typeof email !== "string") {
-        errors.push("Email is required.");
+        errors.push("Vui lòng nhập email.");
     } else {
         const normalizedEmail = email.trim();
 
@@ -62,28 +62,28 @@ export function validateRegisterInput(input) {
             normalizedEmail.length > EMAIL_MAX_LENGTH ||
             !EMAIL_PATTERN.test(normalizedEmail)
         ) {
-            errors.push("A valid email address is required.");
+            errors.push("Vui lòng nhập địa chỉ email hợp lệ.");
         }
     }
 
     // Password
     if (typeof password !== "string") {
-        errors.push("Password is required.");
+        errors.push("Vui lòng nhập mật khẩu.");
     } else if (password.length < PASSWORD_MIN_LENGTH) {
         errors.push(
-            `Password must contain at least ${PASSWORD_MIN_LENGTH} characters.`
+            `Mật khẩu phải có ít nhất ${PASSWORD_MIN_LENGTH} ký tự.`
         );
     }
 
     // Optional display name
     if (displayName !== undefined && displayName !== null) {
         if (typeof displayName !== "string") {
-            errors.push("Display name must be a string.");
+            errors.push("Tên hiển thị phải là một chuỗi ký tự.");
         } else if (
             displayName.trim().length > DISPLAY_NAME_MAX_LENGTH
         ) {
             errors.push(
-                `Display name must not exceed ${DISPLAY_NAME_MAX_LENGTH} characters.`
+                `Tên hiển thị không được vượt quá ${DISPLAY_NAME_MAX_LENGTH} ký tự.`
             );
         }
     }

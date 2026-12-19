@@ -49,7 +49,7 @@ app.use(express.json({ limit: "10kb" }));
 app.get(env.API_PREFIX, (req, res) => {
     res.json({
         success: true,
-        message: "Welcome to MOGI API",
+        message: "Chào mừng đến với API MOGI",
     });
 });
 
@@ -63,7 +63,7 @@ app.use(`${env.API_PREFIX}/conversations`, conversationRoutes);
 app.use((req, res) => {
     res.status(404).json({
         success: false,
-        message: "Route not found",
+        message: "Không tìm thấy đường dẫn API",
     });
 });
 
@@ -75,10 +75,10 @@ app.use((err, req, res, next) => {
     const status = isDuplicate ? 409 : (err.status || 500);
 
     const message = isDuplicate
-        ? "Username or email already exists."
+        ? "Tên người dùng hoặc email đã tồn tại."
         : status < 500
             ? err.message
-            : "Internal Server Error";
+            : "Lỗi máy chủ nội bộ";
 
     res.status(status).json({
         success: false,

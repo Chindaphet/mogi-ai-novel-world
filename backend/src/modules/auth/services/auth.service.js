@@ -186,7 +186,7 @@ export async function loginUser(input, options = {}) {
         !(await verifyPassword(password, user.password_hash))
     ) {
         throw createAuthError(
-            "Invalid email/username or password.",
+            "Email/tên người dùng hoặc mật khẩu không chính xác.",
             401,
             "INVALID_CREDENTIALS"
         );
@@ -236,7 +236,7 @@ export async function logoutUser(
         !userId.trim()
     ) {
         throw createAuthError(
-            "Valid session and user IDs are required.",
+            "Yêu cầu ID phiên đăng nhập và ID người dùng hợp lệ.",
             400,
             "INVALID_SESSION"
         );

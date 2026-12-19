@@ -1,11 +1,11 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b0714">
 
-    <title>Login - MOGI</title>
+    <title>Đăng nhập - MOGI</title>
 
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/auth.css">
@@ -15,12 +15,12 @@
 <body class="auth-page">
 
     <header class="navbar auth-navbar">
-        <a href="../index.html" class="logo" aria-label="MOGI Home">
+        <a href="../index.html" class="logo" aria-label="Trang chủ MOGI">
             MOGI
         </a>
 
         <a href="register.html" class="nav-button">
-            Create Account
+            Tạo tài khoản
         </a>
     </header>
 
@@ -28,23 +28,23 @@
         <section class="auth-card" aria-labelledby="loginTitle">
 
             <div class="auth-heading">
-                <span class="auth-eyebrow">WELCOME BACK</span>
-                <h1 id="loginTitle">Welcome Back</h1>
-                <p>Sign in to continue your story with MOGI.</p>
+                <span class="auth-eyebrow">CHÀO MỪNG BẠN TRỞ LẠI</span>
+                <h1 id="loginTitle">Chào mừng bạn trở lại</h1>
+                <p>Đăng nhập để tiếp tục câu chuyện của bạn cùng MOGI.</p>
             </div>
 
             <form id="loginForm" class="auth-form" novalidate>
 
                 <div class="auth-field">
                     <label for="loginIdentifier">
-                        Username or Email
+                        Tên người dùng hoặc email
                     </label>
 
                     <input
                         type="text"
                         id="loginIdentifier"
                         name="identifier"
-                        placeholder="Enter your username or email"
+                        placeholder="Nhập tên người dùng hoặc email"
                         autocomplete="username"
                         maxlength="255"
                         required
@@ -53,14 +53,14 @@
 
                 <div class="auth-field">
                     <label for="loginPassword">
-                        Password
+                        Mật khẩu
                     </label>
 
                     <input
                         type="password"
                         id="loginPassword"
                         name="password"
-                        placeholder="Enter your password"
+                        placeholder="Nhập mật khẩu"
                         autocomplete="current-password"
                         minlength="8"
                         required
@@ -80,18 +80,18 @@
                     id="loginSubmit"
                     class="primary-button auth-submit"
                 >
-                    Sign In
+                    Đăng nhập
                 </button>
 
             </form>
 
             <p class="auth-switch">
-                Don't have an account?
-                <a href="register.html">Create one</a>
+                Bạn chưa có tài khoản?
+                <a href="register.html">Tạo tài khoản</a>
             </p>
 
             <a href="../index.html" class="auth-back-link">
-                Back to Home
+                Quay về trang chủ
             </a>
 
         </section>

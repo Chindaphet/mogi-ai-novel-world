@@ -1,9 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
+﻿<!DOCTYPE html>
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MOGI | Chat List</title>
+    <title>MOGI | Danh sách trò chuyện</title>
     <link rel="stylesheet" href="../assets/css/style.css">
     <script>
     (() => {
@@ -48,7 +48,7 @@
             document.documentElement.style.visibility = "";
 
             window.alert(
-                "Unable to verify your session. Please check that the MOGI server is running and reload this page."
+                "Không thể xác minh phiên đăng nhập. Vui lòng kiểm tra xem máy chủ MOGI có đang hoạt động hay không, sau đó tải lại trang."
             );
         });
     })();
@@ -60,22 +60,22 @@
         <a href="../index.html" class="logo">MOGI</a>
 
         <nav class="nav-links">
-            <a href="../index.html">Home</a>
+            <a href="../index.html">Trang chủ</a>
 
-            <a href="chat-list.html" aria-current="page">Chat List</a>
+            <a href="chat-list.html" aria-current="page">Danh sách trò chuyện</a>
         </nav>
     </header>
 
     <main class="chat-list-container">
 
         <section class="chat-list-heading">
-            <p class="chat-list-eyebrow">YOUR STORIES</p>
-            <h1>Chat List</h1>
-            <p>Continue an existing story or start a new conversation.</p>
+            <p class="chat-list-eyebrow">NHỮNG CÂU CHUYỆN CỦA BẠN</p>
+            <h1>Danh sách trò chuyện</h1>
+            <p>Tiếp tục câu chuyện hiện tại hoặc bắt đầu một cuộc trò chuyện mới.</p>
         </section>
 
         <section class="new-conversation-section">
-            <h2>Start a New Conversation</h2>
+            <h2>Bắt đầu cuộc trò chuyện mới</h2>
 
             <div class="new-conversation-grid">
 
@@ -84,8 +84,8 @@
                     data-create-conversation="aria">
                     <span class="new-conversation-symbol">✦</span>
                     <strong>Aria</strong>
-                    <span>Fantasy Mage</span>
-                    <span class="new-conversation-action">Start Chat →</span>
+                    <span>Pháp sư Fantasy</span>
+                    <span class="new-conversation-action">Bắt đầu trò chuyện →</span>
                 </button>
 
                 <button type="button"
@@ -93,8 +93,8 @@
                     data-create-conversation="leon">
                     <span class="new-conversation-symbol">♛</span>
                     <strong>Leon</strong>
-                    <span>Romance Prince</span>
-                    <span class="new-conversation-action">Start Chat →</span>
+                    <span>Hoàng tử Lãng mạn</span>
+                    <span class="new-conversation-action">Bắt đầu trò chuyện →</span>
                 </button>
 
                 <button type="button"
@@ -102,8 +102,8 @@
                     data-create-conversation="ethan">
                     <span class="new-conversation-symbol">⌕</span>
                     <strong>Ethan</strong>
-                    <span>Mystery Detective</span>
-                    <span class="new-conversation-action">Start Chat →</span>
+                    <span>Thám tử Bí ẩn</span>
+                    <span class="new-conversation-action">Bắt đầu trò chuyện →</span>
                 </button>
 
             </div>
@@ -111,14 +111,14 @@
 
         <section class="conversation-list-section">
             <div class="conversation-list-heading">
-                <h2>Your Conversations</h2>
+                <h2>Các cuộc trò chuyện của bạn</h2>
                 <span id="conversationListStatus" aria-live="polite">
-                    Loading conversations...
+                    Đang tải danh sách trò chuyện...
                 </span>
             </div>
 
             <div id="conversationList" class="conversation-list">
-                <p>Loading conversations...</p>
+                <p>Đang tải danh sách trò chuyện...</p>
             </div>
         </section>
 
@@ -126,4 +126,4 @@
 
     <script src="../assets/js/app.js"></script>
 </body>
-</html>
+</html

@@ -59,7 +59,7 @@ export function createAuthMiddleware(
             if (!token) {
                 return res.status(401).json({
                     success: false,
-                    message: "Authentication required.",
+                    message: "Yêu cầu xác thực.",
                 });
             }
 
@@ -68,7 +68,7 @@ export function createAuthMiddleware(
             if (!auth) {
                 return res.status(401).json({
                     success: false,
-                    message: "Invalid or expired session.",
+                    message: "Phiên đăng nhập không hợp lệ hoặc đã hết hạn.",
                 });
             }
 
